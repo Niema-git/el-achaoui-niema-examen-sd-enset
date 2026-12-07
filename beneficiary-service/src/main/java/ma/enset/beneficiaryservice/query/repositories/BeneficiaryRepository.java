@@ -2,9 +2,16 @@ package ma.enset.beneficiaryservice.query.repositories;
 
 import ma.enset.beneficiaryservice.query.entities.Beneficiary;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 
 import java.util.List;
 
 public interface BeneficiaryRepository extends JpaRepository<Beneficiary, String> {
-    List<Beneficiary> findByLastNameContainsIgnoreCase(String keyword);
+    @Query("""
+            select b from Beneficiary b
+            where lower(concat(b.firstName, ' ', b.lastName)) like lower(concat('%', :keyword, '%'))
+               or lower(concat(b.lastName, ' ', b.firstName)) like lower(concat('%', :keyword, '%'))
+            """)
+    List<Beneficiary> search(@Param("keyword") String keyword);
 }

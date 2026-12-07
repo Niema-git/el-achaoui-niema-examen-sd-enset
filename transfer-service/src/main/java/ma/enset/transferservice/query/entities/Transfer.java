@@ -1,5 +1,6 @@
 package ma.enset.transferservice.query.entities;
 
+import com.fasterxml.jackson.annotation.JsonFormat;
 import jakarta.persistence.*;
 import lombok.*;
 import ma.enset.transferservice.enums.TransferStatus;
@@ -17,6 +18,7 @@ public class Transfer {
     private double amount;
     private String description;
     @Temporal(TemporalType.TIMESTAMP)
+    @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd HH:mm:ss", timezone = "Africa/Casablanca")
     private Date date;
     @Enumerated(EnumType.STRING)
     private TransferType type;
