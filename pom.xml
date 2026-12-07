@@ -18,6 +18,7 @@
     <name>el-achaoui-niema-examen-sd-enset</name>
 
     <modules>
+        <module>beneficiary-service</module>
     </modules>
 
     <properties>
